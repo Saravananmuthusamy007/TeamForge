@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --border-theme: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --input-bg: #ffffff;
+}
+
+.dark {
+  --bg-app: #0b1120;
+  --bg-secondary: #111827;
+  --bg-card: #151f32;
+  --border-theme: #273449;
+  --text-primary: #f8fafc;
+  --text-secondary: #a8b5c7;
+  --input-bg: #151f32;
+}
+
+@layer base {
+  html {
+    @apply h-full scroll-smooth;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    @apply h-full antialiased font-sans transition-colors duration-150;
+  }
+
+  #root {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    @apply min-h-full flex flex-col;
+  }
+
+  /* Accessible focus rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900;
+  }
+}
+
+@layer components {
+  /* Modern card with semantic theme tokens and subtle hover elevation */
+  .tf-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply rounded-xl border shadow-sm transition-all duration-200 hover:shadow-md;
+  }
+
+  .tf-card-interactive {
+    background-color: var(--bg-card);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply rounded-xl border shadow-sm transition-all duration-200 hover:shadow-card-hover hover:border-primary-400 dark:hover:border-primary-500 hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  /* Kanban task card with smooth hover elevation and responsive layout */
+  .tf-task-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply rounded-xl border shadow-sm transition-all duration-200 hover:shadow-card-hover hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-0.5;
+  }
+
+  /* Primary button with subtle active/hover transitions and gentle glow */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 active:bg-primary-800 dark:bg-primary-500 dark:hover:bg-primary-600 transition-all duration-150 shadow-sm hover:shadow-md hover:shadow-primary-500/20 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none disabled:active:scale-100;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    background-color: var(--bg-card);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium border rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-all duration-150 shadow-sm hover:shadow-md active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  /* Success action button */
+  .btn-success {
+    @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 active:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-all duration-150 shadow-sm hover:shadow-md hover:shadow-emerald-500/20 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 disabled:opacity-50;
+  }
+
+  /* Badge styling */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Reusable Dark Mode Form Controls */
+  .tf-input {
+    background-color: var(--input-bg);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply w-full px-3 py-2 text-sm rounded-lg border placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+  }
+
+  .tf-select {
+    background-color: var(--input-bg);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply w-full px-3 py-2 text-sm rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all;
+  }
+
+  .tf-textarea {
+    background-color: var(--input-bg);
+    border-color: var(--border-theme);
+    color: var(--text-primary);
+    @apply w-full px-3 py-2 text-sm rounded-lg border placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all;
+  }
+}
+
+/* Subtle notification badge pulse & highlight */
+@keyframes notifGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 142, 233, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(14, 142, 233, 0);
+  }
+}
+
+.animate-notif-glow {
+  animation: notifGlow 2.5s infinite;
+}
+
+/* Subtle periodic brand lighting effect (soft blue/cyan ambient glow) */
+@keyframes periodicAmbientGlow {
+  0%, 100% {
+    box-shadow: 0 0 14px -2px rgba(14, 142, 233, 0.08), 0 0 6px -1px rgba(56, 170, 246, 0.05);
+    border-color: rgba(14, 142, 233, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 26px 3px rgba(14, 142, 233, 0.22), 0 0 10px 1px rgba(56, 170, 246, 0.16);
+    border-color: rgba(56, 170, 246, 0.45);
+  }
+}
+
+.periodic-glow {
+  animation: periodicAmbientGlow 5s ease-in-out infinite;
+}
+
+@keyframes periodicBtnGlow {
+  0%, 100% {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(14, 142, 233, 0.35), 0 0 8px 1px rgba(56, 170, 246, 0.22);
+  }
+}
+
+.periodic-glow-btn {
+  animation: periodicBtnGlow 4.5s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

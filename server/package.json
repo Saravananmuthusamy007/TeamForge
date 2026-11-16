@@ -1,0 +1,31 @@
+{
+  "name": "teamforge-server",
+  "version": "1.0.0",
+  "description": "Backend API for TeamForge - Student Collaboration Platform",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node src/db/migrate.js up",
+    "migrate:status": "node src/db/migrate.js status",
+    "db:check": "node src/db/check.js",
+    "seed": "node src/db/seed.js",
+    "test": "node tests/run-tests.js"
+  },
+  "keywords": ["teamforge", "collaboration", "student-platform", "postgresql", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
